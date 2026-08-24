@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAI — Personalized Learning Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Study<span>AI</span></div>
+    <button class="nav active" data-screen="dashboard">Dashboard</button>
+    <button class="nav" data-screen="ask">Ask AI</button>
+    <button class="nav" data-screen="progress">Progress</button>
+    <div class="side-bottom">Personalized learning<br><small>Learn smarter, every day.</small></div>
+  </aside>
+
+  <main>
+    <section id="dashboard" class="screen active">
+      <div class="top"><div><p class="eyebrow">MONDAY, AUGUST 24</p><h1>Good evening 👋</h1><p class="muted">Your next 30 minutes are planned for you.</p></div><div class="streak">🔥 3 day streak</div></div>
+      <div class="grid">
+        <div class="card hero">
+          <p class="eyebrow">TODAY'S LEARNING PLAN</p><h2>Build confidence in Binary Search</h2>
+          <div class="progress"><i></i></div><p class="muted">2 of 3 activities complete · 80% weekly goal</p>
+          <button class="primary" onclick="show('learn')">Continue learning →</button>
+        </div>
+        <div class="card">
+          <p class="eyebrow">AI INSIGHT</p><h3>Your weak spot</h3><p>You understood the algorithm, but struggled with <b>time complexity</b>.</p>
+          <button class="secondary" onclick="show('quiz')">Review in 5 min</button>
+        </div>
+      </div>
+      <div class="section-title"><h2>Today's plan</h2><span class="pill">30 min</span></div>
+      <div class="tasks">
+        <div class="task done"><b>✓</b><div><strong>Review Binary Search</strong><small>10 min · Completed</small></div></div>
+        <div class="task"><b>2</b><div><strong>Quick understanding check</strong><small>5 min · Recommended next</small></div><button class="mini" onclick="show('quiz')">Start</button></div>
+        <div class="task"><b>3</b><div><strong>Solve 2 practice problems</strong><small>15 min · After quiz</small></div></div>
+      </div>
+    </section>
+
+    <section id="ask" class="screen">
+      <div class="top"><div><p class="eyebrow">ASK AI</p><h1>Turn a doubt into a learning path.</h1><p class="muted">Ask anything. StudyAI will explain, test and recommend your next step.</p></div></div>
+      <div class="askbox card">
+        <textarea id="question" placeholder="e.g. Explain binary search in simple terms"></textarea>
+        <div class="suggestions"><button onclick="fillQ('Explain binary search in simple terms')">Binary Search</button><button onclick="fillQ('Explain recursion with an example')">Recursion</button><button onclick="fillQ('How does Docker work?')">Docker</button></div>
+        <button class="primary" onclick="answer()">Ask StudyAI →</button>
+      </div>
+      <div id="answer" class="card answer hidden">
+        <p class="eyebrow">PERSONALIZED ANSWER</p><h2>Binary Search, simply explained</h2>
+        <p>Binary search finds a target in a <b>sorted</b> collection by repeatedly checking the middle item and eliminating half of the remaining search space.</p>
+        <div class="callout"><b>Key idea:</b> Each step cuts the search space in half, giving a time complexity of <b>O(log n)</b>.</div>
+        <div class="next"><div><p class="eyebrow">YOUR NEXT STEP</p><strong>Check your understanding</strong><p class="muted">A 60-second quiz will help confirm what you learned.</p></div><button class="primary" onclick="show('quiz')">Take quiz →</button></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="top"><div><p class="eyebrow">1-MINUTE CHECK</p><h1>Check your understanding 🧠</h1><p class="muted">One question now. Your answer improves tomorrow's study plan.</p></div></div>
+      <div class="card quiz"><p class="eyebrow">QUESTION 1 OF 1</p><h2>What is required for binary search?</h2>
+        <button class="option" onclick="quizResult(false)">A. Randomly ordered data</button>
+        <button class="option" onclick="quizResult(true)">B. Sorted data</button>
+        <button class="option" onclick="quizResult(false)">C. A linked list only</button>
+        <div id="quizResult" class="result hidden"></div>
+      </div>
+    </section>
+
+    <section id="progress" class="screen">
+      <div class="top"><div><p class="eyebrow">YOUR PROGRESS</p><h1>You're building momentum.</h1><p class="muted">StudyAI adapts your next activities from your learning behavior.</p></div></div>
+      <div class="grid three">
+        <div class="card stat"><span>🔥</span><strong>3</strong><small>Day streak</small></div>
+        <div class="card stat"><span>✓</span><strong>12</strong><small>Topics explored</small></div>
+        <div class="card stat"><span>↗</span><strong>80%</strong><small>Weekly goal</small></div>
+      </div>
+      <div class="card"><p class="eyebrow">TOPIC MASTERY</p>
+        <div class="mastery"><label>Binary Search <span>80%</span></label><div><i style="width:80%"></i></div></div>
+        <div class="mastery"><label>Arrays <span>65%</span></label><div><i style="width:65%"></i></div></div>
+        <div class="mastery"><label>Recursion <span>45%</span></label><div><i style="width:45%"></i></div></div>
+        <div class="callout"><b>Tomorrow's recommendation:</b> 5-minute review of time complexity, followed by one medium binary-search problem.</div>
+      </div>
+    </section>
+
+    <section id="learn" class="screen">
+      <div class="top"><div><p class="eyebrow">LEARNING PATH</p><h1>Binary Search</h1><p class="muted">A personalized sequence based on your recent question.</p></div></div>
+      <div class="path card">
+        <div class="pathitem done"><b>✓</b><span><strong>Understand the concept</strong><small>Completed</small></span></div>
+        <div class="line"></div><div class="pathitem"><b>2</b><span><strong>Quick understanding check</strong><small>Recommended now</small></span><button class="mini" onclick="show('quiz')">Start</button></div>
+        <div class="line"></div><div class="pathitem"><b>3</b><span><strong>Practice 2 problems</strong><small>15 minutes</small></span></div>
+        <div class="line"></div><div class="pathitem"><b>4</b><span><strong>Review time complexity</strong><small>Tomorrow · 5 minutes</small></span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
